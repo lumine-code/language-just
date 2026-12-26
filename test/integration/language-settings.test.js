@@ -1,3 +1,5 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("Just editing settings", () => {
   let editor;
   beforeEach(async () => {
@@ -10,6 +12,6 @@ describe("Just editing settings", () => {
     editor.setText("build-all:\n  echo done\n");
     await editor.whenGrammarSettled();
     editor.setCursorBufferPosition([0, 7]);
-    expect(editor.getWordUnderCursor()).toBe("build-all");
+    assert.equal(editor.getWordUnderCursor(), "build-all");
   });
 });

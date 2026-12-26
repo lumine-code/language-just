@@ -1,7 +1,8 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("just conservative indentation", () => {
   let editor;
   beforeEach(async () => {
-    jasmine.useRealClock();
     await lumine.packages.activatePackage("language-just");
     editor = await lumine.workspace.open("justfile");
     editor.update({ autoIndent: true, tabLength: 2, softTabs: true });
@@ -15,12 +16,12 @@ describe("just conservative indentation", () => {
     return editor.lineTextForBufferRow(1);
   }
   it("does not guess indentation from an unfinished construct", async () => {
-    expect(await newline("build:")).toBe("");
+    assert.equal(await newline("build:"), "");
   });
   it("inherits manual indentation when continuing a line", async () => {
-    expect(await newline("  echo value")).toBe("  ");
+    assert.equal(await newline("  echo value"), "  ");
   });
   it("ignores structural-looking punctuation in comments", async () => {
-    expect(await newline("# if ( {")).toBe("");
+    assert.equal(await newline("# if ( {"), "");
   });
 });
